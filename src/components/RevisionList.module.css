@@ -1,0 +1,126 @@
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.item:hover {
+  border-color: var(--border-focus);
+}
+
+.item.done {
+  opacity: 0.5;
+}
+
+.item.overdue {
+  border-color: rgba(249, 117, 131, 0.3);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topicName {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.3px;
+}
+
+.subjectName {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.date svg {
+  font-size: 0.75rem;
+}
+
+.overdueTag {
+  color: var(--accent-coral);
+}
+
+.doneBtn {
+  padding: 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-teal);
+  color: var(--accent-teal);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.doneBtn:hover {
+  background: rgba(57, 208, 216, 0.1);
+}
+
+.doneTag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.deleteBtn {
+  padding: 5px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+  opacity: 0;
+  flex-shrink: 0;
+}
+
+.item:hover .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: var(--accent-coral);
+}

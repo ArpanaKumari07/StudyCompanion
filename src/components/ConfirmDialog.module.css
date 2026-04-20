@@ -1,0 +1,82 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.dialog {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.iconRow {
+  margin-bottom: 12px;
+}
+
+.alertIcon {
+  font-size: 2rem;
+  color: var(--accent-coral);
+}
+
+.title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.message {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.cancelBtn, .confirmBtn {
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-family: 'Space Mono', monospace;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+
+.cancelBtn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.cancelBtn:hover {
+  border-color: var(--text-secondary);
+}
+
+.confirmBtn {
+  background: rgba(249, 117, 131, 0.15);
+  border: 1px solid var(--accent-coral);
+  color: var(--accent-coral);
+}
+
+.confirmBtn:hover {
+  background: rgba(249, 117, 131, 0.25);
+}

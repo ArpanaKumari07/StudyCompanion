@@ -1,0 +1,153 @@
+/* ─── TaskCard ─────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-slow);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.card.overdue { border-color: rgba(239,68,68,0.25); }
+[data-theme="dark"] .card.overdue { border-color: rgba(248,113,113,0.25); }
+
+.card.completed { opacity: 0.6; }
+
+.priorityBar { width: 4px; flex-shrink: 0; }
+
+.body { flex: 1; padding: 13px 16px; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.labels { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.subject {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.priority {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.card:hover .actions { opacity: 1; }
+
+.actionBtn {
+  padding: 4px 5px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.actionBtn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.actionBtn.check:hover { color: var(--accent-green); }
+.actionBtn.danger:hover { color: var(--accent-coral); }
+
+.title {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+  letter-spacing: -0.1px;
+  line-height: 1.4;
+}
+
+.topic {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.statusBadge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.statusBadge[data-status="Completed"] {
+  color: var(--accent-green);
+  background: rgba(16,185,129,0.08);
+}
+[data-theme="dark"] .statusBadge[data-status="Completed"] {
+  background: rgba(52,211,153,0.1);
+}
+
+.statusBadge[data-status="Pending"] {
+  color: var(--accent-amber);
+  background: rgba(245,158,11,0.08);
+}
+[data-theme="dark"] .statusBadge[data-status="Pending"] {
+  background: rgba(251,191,36,0.1);
+}
+
+.statusBadge[data-status="Revision"] {
+  color: var(--accent-violet);
+  background: rgba(139,92,246,0.08);
+}
+[data-theme="dark"] .statusBadge[data-status="Revision"] {
+  background: rgba(167,139,250,0.1);
+}
+
+.statusBadge[data-status="Overdue"],
+.card.overdue .statusBadge {
+  color: var(--accent-coral);
+  background: rgba(239,68,68,0.08);
+}
+
+.deadline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.deadline svg { font-size: 0.8rem; }
+.deadlineOverdue { color: var(--accent-coral); }
+.deadlineToday { color: var(--accent-amber); }

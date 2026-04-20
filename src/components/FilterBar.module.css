@@ -1,0 +1,82 @@
+/* ─── FilterBar ────────────────────────────────────────────────── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.filterIcon { color: var(--text-muted); font-size: 0.95rem; flex-shrink: 0; }
+
+.select {
+  padding: 7px 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+}
+
+.select:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--glow-teal);
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.sortDirBtn {
+  padding: 7px 9px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sortDirBtn:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 11px;
+  background: rgba(239,68,68,0.06);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius-sm);
+  color: var(--accent-coral);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clearBtn:hover { background: rgba(239,68,68,0.1); }
+
+@media (max-width: 600px) {
+  .bar { padding: 10px 12px; gap: 6px; }
+  .select { font-size: 0.73rem; padding: 6px 8px; }
+  .sortGroup { margin-left: 0; width: 100%; justify-content: flex-end; }
+}
